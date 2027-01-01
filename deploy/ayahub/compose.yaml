@@ -1,0 +1,25 @@
+services:
+  web:
+    image: ayahub:local
+    container_name: ayahub
+    user: "${PUID}:${PGID}"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:size=128m
+    environment:
+      AYAHUB_DAGU_URL: ${DAGU_URL}
+      HF_HOME: /tmp/hf
+    ports:
+      - "${LAN_IP}:8770:8080"
+    volumes:
+      - ${MODEL_DIR}:/models:ro
+      - ${MODEL_DIR}/AyaHub:/archive:rw
+      - ./data:/data:rw
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

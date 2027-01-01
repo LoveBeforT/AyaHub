@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>AyaHub · 私有模型库</title>
+  <link rel="icon" type="image/svg+xml" href="/static/ayahub.svg" />
+  <link rel="stylesheet" href="/static/ayahub.css" />
+  <script defer src="/static/ayahub.js"></script>
+  <header>
+    <div class="wrap bar">
+      <strong><img src="/static/ayahub.svg" width="32" height="32" alt="" />AyaHub</strong>
+      <nav>
+        <button data-tab="library">模型库</button
+        ><button data-tab="jobs">任务中心</button
+        ><button data-tab="dupes">重复检测</button>
+      </nav>
+      <button id="refresh">重新扫描</button
+      ><button class="primary" id="add">＋ 添加模型</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="summary"></section>
+    <div id="filter" class="bar">
+      <input
+        type="search"
+        id="query"
+        placeholder="搜索名称、路径、架构或量化"
+        aria-label="搜索"
+      />
+      <select id="format" aria-label="格式">
+        <option value="">全部格式</option>
+        <option value="gguf">GGUF</option>
+        <option value="safetensors">Safetensors</option>
+      </select>
+      <select id="role" aria-label="类型">
+        <option value="">全部类型</option>
+        <option>主模型</option>
+        <option>辅助文件</option>
+        <option>有提示</option>
+      </select>
+    </div>
+    <section id="list">正在读取模型目录…</section>
+  </main>
+  <dialog>
+    <div class="bar">
+      <h2 id="title"></h2>
+      <button id="close" aria-label="关闭">✕</button>
+    </div>
+    <div id="panel"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</html>

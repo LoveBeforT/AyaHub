@@ -1,3 +1,7 @@
+# AyaHub
+
+[中文部署与使用指南](docs/ayahub.md) · 基于 MIT 许可的 ModelLocker 开发，独立提供 GGUF 和 Safetensors 私有模型管理。下方保留上游说明。
+
 <div align="center">
 
 <picture>

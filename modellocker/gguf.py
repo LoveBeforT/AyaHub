@@ -66,7 +66,7 @@ def read_header(path: Path) -> dict:
         return read_header_from(f)
 
 
-def read_header_from(f: BinaryIO) -> dict:
+def read_header_from(f: BinaryIO, *, types: dict[int, int] | None = None) -> dict:
     """Same, from any file-like object with read() and seek(n, 1) (e.g. ranged HTTP reads)."""
     if f.read(4) != b"GGUF":
         raise GGUFError("not a GGUF file")
@@ -82,7 +82,12 @@ def read_header_from(f: BinaryIO) -> dict:
     for _ in range(n_tensors):
         _str(f, False)
         dims = [_u64(f) for _ in range(_u32(f))]
-        f.seek(12, 1)                      # tensor type (u32) + offset (u64)
+        if types is None:
+            f.seek(12, 1)
+        else:
+            kind = _u32(f)
+            types[kind] = types.get(kind, 0) + 1
+            _u64(f)
         n = 1
         for d in dims:
             n *= d

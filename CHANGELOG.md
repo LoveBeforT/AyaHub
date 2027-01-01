@@ -4,6 +4,12 @@ All notable changes. Versions follow [semantic versioning](https://semver.org); 
 `ghcr.io/spoisseroux/modellocker:<version>`, `:<major>.<minor>` and `:latest`. Upgrade notes are in
 [docs/upgrading.md](docs/upgrading.md).
 
+## Unreleased
+
+- Delete a downloaded AyaHub snapshot from model details after reviewing the affected models and files.
+
+- Add the optional [AyaHub workspace](docs/ayahub.md) for read-only inventories, verified downloads through Dagu, and manual inference records. The original ModelLocker entrypoint and database remain unchanged.
+
 ## 0.3.4
 
 ### Security
